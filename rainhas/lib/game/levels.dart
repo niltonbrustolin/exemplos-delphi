@@ -67,8 +67,12 @@ class LevelRef {
   int get hashCode => Object.hash(mode, n, number, variant, daily);
 }
 
-/// Estrelas conforme as dicas usadas.
-int starsFor(int hintsUsed) => hintsUsed == 0 ? 3 : (hintsUsed == 1 ? 2 : 1);
+/// Estrelas conforme as dicas usadas. Mostrar as casas atacadas (o olho)
+/// limita a fase a 2 estrelas.
+int starsFor(int hintsUsed, {bool attacksShown = false}) {
+  final stars = hintsUsed == 0 ? 3 : (hintsUsed == 1 ? 2 : 1);
+  return attacksShown && stars > 2 ? 2 : stars;
+}
 
 /// Primeira fase recomendada para quem nunca jogou: Desafios das Rainhas,
 /// fase 1.

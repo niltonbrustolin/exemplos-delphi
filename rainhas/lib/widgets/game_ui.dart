@@ -20,9 +20,10 @@ mixin GameClock<T extends StatefulWidget> on State<T> {
   int seconds = 0;
   Timer? _timer;
 
-  void startClock() {
+  /// Começa a contar; [from] continua uma partida salva.
+  void startClock({int from = 0}) {
     _timer?.cancel();
-    seconds = 0;
+    seconds = from;
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       setState(() => seconds++);
     });
@@ -87,9 +88,11 @@ Future<WinAction> finishLevel(
   required int hintsUsed,
   required int seconds,
   required ShareBoard board,
+  bool attacksShown = false,
 }) async {
   final progress = Progress.instance;
-  final stars = starsFor(hintsUsed);
+  await progress.clearSavedGame(level.key);
+  final stars = starsFor(hintsUsed, attacksShown: attacksShown);
   final firstWin = await progress.saveStars(level, stars);
   if (firstWin) await progress.addHints(hintsPerNewLevel);
 
@@ -118,6 +121,7 @@ Future<WinAction> finishLevel(
     lines: [
       l.timeLine(formatTime(seconds)),
       l.hintsUsedLine(hintsUsed),
+      if (attacksShown) l.attacksUsedLine,
       if (streak != null) l.streakLine(streak),
       if (bonus) l.streakBonus(streakBonusHints),
       if (firstWin) l.hintReward(hintsPerNewLevel),
@@ -215,6 +219,9 @@ class GameScaffold extends StatelessWidget {
   final VoidCallback onHelp;
   final List<Widget> extraActions;
 
+  /// Aviso no lugar da instrução de uso (ex.: olho limitou as estrelas).
+  final String? notice;
+
   const GameScaffold({
     super.key,
     required this.title,
@@ -226,6 +233,7 @@ class GameScaffold extends StatelessWidget {
     this.onUndo,
     this.onHint,
     this.extraActions = const [],
+    this.notice,
   });
 
   @override
@@ -251,9 +259,10 @@ class GameScaffold extends StatelessWidget {
       ),
     ];
     final hintLine = Text(
-      flat ? l.tapHint : l.dragHint,
+      notice ?? (flat ? l.tapHint : l.dragHint),
       textAlign: TextAlign.center,
-      style: Theme.of(context).textTheme.bodySmall,
+      style: Theme.of(context).textTheme.bodySmall
+          ?.copyWith(color: notice != null ? Colors.amber : null),
     );
     return Scaffold(
       appBar: AppBar(

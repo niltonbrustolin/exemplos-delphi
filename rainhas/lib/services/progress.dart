@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../game/board.dart';
 import '../game/levels.dart';
 import '../render3d/themes.dart';
 
@@ -145,10 +148,28 @@ class Progress {
 
   set tutorialSeen(bool value) => _prefs.setBool('tutorial_seen', value);
 
-  /// Tabuleiro plano, visto de cima (vista 2D).
-  bool get flatBoard => _prefs.getBool('flat_board') ?? false;
+  /// Tabuleiro plano, visto de cima (vista 2D). É o padrão; o 3D é opção.
+  bool get flatBoard => _prefs.getBool('flat_board') ?? true;
 
   set flatBoard(bool value) => _prefs.setBool('flat_board', value);
+
+  // --- Partida em andamento ---
+
+  /// Partida salva de uma fase (ou de um tamanho do modo clássico).
+  SavedGame? savedGame(String key) {
+    final raw = _prefs.getString('saved_$key');
+    if (raw == null) return null;
+    try {
+      return SavedGame.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } on Object {
+      return null; // dado antigo ou estragado: começa do zero
+    }
+  }
+
+  Future<void> saveGame(String key, SavedGame game) =>
+      _prefs.setString('saved_$key', jsonEncode(game.toJson()));
+
+  Future<void> clearSavedGame(String key) => _prefs.remove('saved_$key');
 
   // --- Temas e compras ---
 
@@ -244,4 +265,43 @@ mixin ProgressListener<T extends StatefulWidget> on State<T> {
     Progress.instance.changes.removeListener(_onProgress);
     super.dispose();
   }
+}
+
+/// Partida em andamento: peças (ou o caminho do cavalo), dicas, tempo e se
+/// o jogador mostrou as casas atacadas.
+class SavedGame {
+  final List<Pos> cells;
+  final int hints;
+  final int seconds;
+  final bool attacksShown;
+
+  const SavedGame({
+    required this.cells,
+    this.hints = 0,
+    this.seconds = 0,
+    this.attacksShown = false,
+  });
+
+  Map<String, dynamic> toJson() => {
+    'cells': [
+      for (final p in cells) [p.row, p.col],
+    ],
+    'hints': hints,
+    'seconds': seconds,
+    'attacks': attacksShown,
+  };
+
+  factory SavedGame.fromJson(Map<String, dynamic> json) => SavedGame(
+    cells: [
+      for (final c in json['cells'] as List)
+        Pos((c as List)[0] as int, c[1] as int),
+    ],
+    hints: json['hints'] as int? ?? 0,
+    seconds: json['seconds'] as int? ?? 0,
+    attacksShown: json['attacks'] as bool? ?? false,
+  );
+
+  /// Só vale se todas as casas estão dentro do tabuleiro N×N.
+  bool fits(int n) =>
+      cells.every((p) => p.row >= 0 && p.col >= 0 && p.row < n && p.col < n);
 }

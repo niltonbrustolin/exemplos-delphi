@@ -400,7 +400,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpProgress =>
-      'Levels: beat a level to unlock the next one. Beat every level of a board to unlock the next board.\n\nStars: 3 without hints, 2 with one hint, 1 with more hints.\n\nHints: each new level you beat gives 1 hint. When you run out, you can watch a video to get more.';
+      'Levels: beat a level to unlock the next one. Beat every level of a board to unlock the next board.\n\nStars: 3 without hints, 2 with one hint, 1 with more hints. Showing attacked squares (the eye button) limits the level to 2 stars.\n\nHints: each new level you beat gives 1 hint. When you run out, you can watch a video to get more.';
 
   @override
   String get helpDaily =>
@@ -579,4 +579,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startFirstLevel => 'Start with level 1';
+
+  @override
+  String get attacksUsedLine => 'Attacked squares were shown: 2 stars at most';
+
+  @override
+  String get attacksCostStar =>
+      'With attacked squares shown, this level is worth 2 stars at most.';
+
+  @override
+  String get attacksNotice => 'Attacked squares used · 2 stars at most';
+
+  @override
+  String get gameResumed => 'Game resumed where you left off';
 }

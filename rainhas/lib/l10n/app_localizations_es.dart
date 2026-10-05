@@ -403,7 +403,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpProgress =>
-      'Niveles: supera un nivel para desbloquear el siguiente. Al superar todos los niveles de un tablero, se desbloquea el siguiente tablero.\n\nEstrellas: 3 sin pistas, 2 con una pista, 1 con más pistas.\n\nPistas: cada nivel nuevo superado da 1 pista. Si te quedas sin pistas, puedes ver un video para ganar más.';
+      'Niveles: supera un nivel para desbloquear el siguiente. Al superar todos los niveles de un tablero, se desbloquea el siguiente tablero.\n\nEstrellas: 3 sin pistas, 2 con una pista, 1 con más pistas. Mostrar las casillas atacadas (botón del ojo) limita el nivel a 2 estrellas.\n\nPistas: cada nivel nuevo superado da 1 pista. Si te quedas sin pistas, puedes ver un video para ganar más.';
 
   @override
   String get helpDaily =>
@@ -582,4 +582,18 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get startFirstLevel => 'Empezar por el nivel 1';
+
+  @override
+  String get attacksUsedLine =>
+      'Casillas atacadas a la vista: máximo 2 estrellas';
+
+  @override
+  String get attacksCostStar =>
+      'Con las casillas atacadas a la vista, este nivel vale como máximo 2 estrellas.';
+
+  @override
+  String get attacksNotice => 'Casillas atacadas usadas · máximo 2 estrellas';
+
+  @override
+  String get gameResumed => 'Partida retomada donde la dejaste';
 }

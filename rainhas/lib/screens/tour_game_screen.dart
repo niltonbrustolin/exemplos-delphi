@@ -4,6 +4,7 @@ import '../game/board.dart';
 import '../game/knights.dart';
 import '../game/levels.dart';
 import '../l10n/l10n.dart';
+import '../services/progress.dart';
 import '../services/share.dart';
 import '../widgets/board_3d.dart';
 import '../widgets/game_ui.dart';
@@ -45,10 +46,58 @@ class _TourGameScreenState extends State<TourGameScreen> with GameClock {
     _tour.blocked,
   ).where((p) => !_path.contains(p)).toList();
 
+  String get _saveKey => widget.level.key;
+
+  /// O caminho salvo só vale se começa na casa certa e só tem pulos de
+  /// cavalo válidos, sem repetir casas.
+  bool _validPath(List<Pos> path) {
+    if (path.isEmpty || path.first != _tour.start) return false;
+    for (var i = 1; i < path.length; i++) {
+      if (_tour.blocked.contains(path[i]) ||
+          path.sublist(0, i).contains(path[i]) ||
+          !knightAttacks(path[i - 1], path[i])) {
+        return false;
+      }
+    }
+    return path.length < _tour.squares;
+  }
+
   @override
   void initState() {
     super.initState();
-    startClock();
+    var from = 0;
+    final saved = Progress.instance.savedGame(_saveKey);
+    if (saved != null && saved.fits(n) && _validPath(saved.cells)) {
+      _path
+        ..clear()
+        ..addAll(saved.cells);
+      _hints = saved.hints;
+      from = saved.seconds;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) showSnack(context, context.l10n.gameResumed);
+      });
+    }
+    startClock(from: from);
+  }
+
+  @override
+  void dispose() {
+    _save();
+    super.dispose();
+  }
+
+  /// Guarda a partida para continuar depois (sair do app ou recarregar).
+  void _save() {
+    if (_won) return;
+    final progress = Progress.instance;
+    if (_path.length <= 1 && _hints == 0) {
+      progress.clearSavedGame(_saveKey);
+      return;
+    }
+    progress.saveGame(
+      _saveKey,
+      SavedGame(cells: [..._path], hints: _hints, seconds: seconds),
+    );
   }
 
   void _tap(Pos p) {
@@ -68,15 +117,19 @@ class _TourGameScreenState extends State<TourGameScreen> with GameClock {
     });
     if (_path.length == _tour.squares) {
       _onWin();
-    } else if (_moves.isEmpty) {
-      showSnack(context, context.l10n.tourStuck);
+      return;
     }
+    _save();
+    if (_moves.isEmpty) showSnack(context, context.l10n.tourStuck);
   }
 
-  void _undo() => setState(() {
-    _path.removeLast();
-    _highlight = null;
-  });
+  void _undo() {
+    setState(() {
+      _path.removeLast();
+      _highlight = null;
+    });
+    _save();
+  }
 
   void _restart() {
     setState(() {
@@ -87,6 +140,7 @@ class _TourGameScreenState extends State<TourGameScreen> with GameClock {
       _hints = 0;
       _won = false;
     });
+    Progress.instance.clearSavedGame(_saveKey);
     startClock();
   }
 
@@ -121,6 +175,7 @@ class _TourGameScreenState extends State<TourGameScreen> with GameClock {
       _hints++;
       _highlight = target;
     });
+    _save();
     showSnack(context, message());
   }
 

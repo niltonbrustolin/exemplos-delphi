@@ -399,7 +399,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpProgress =>
-      'Fases: vença uma fase para liberar a próxima. Vencendo todas as fases de um tabuleiro, o tabuleiro seguinte é liberado.\n\nEstrelas: 3 sem dicas, 2 com uma dica, 1 com mais dicas.\n\nDicas: cada fase nova vencida dá 1 dica. Sem dicas, você pode assistir a um vídeo para ganhar mais.';
+      'Fases: vença uma fase para liberar a próxima. Vencendo todas as fases de um tabuleiro, o tabuleiro seguinte é liberado.\n\nEstrelas: 3 sem dicas, 2 com uma dica, 1 com mais dicas. Mostrar as casas atacadas (botão do olho) limita a fase a 2 estrelas.\n\nDicas: cada fase nova vencida dá 1 dica. Sem dicas, você pode assistir a um vídeo para ganhar mais.';
 
   @override
   String get helpDaily =>
@@ -578,4 +578,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get startFirstLevel => 'Começar pela fase 1';
+
+  @override
+  String get attacksUsedLine => 'Casas atacadas à mostra: no máximo 2 estrelas';
+
+  @override
+  String get attacksCostStar =>
+      'Com as casas atacadas à mostra, esta fase vale no máximo 2 estrelas.';
+
+  @override
+  String get attacksNotice => 'Casas atacadas usadas · máximo 2 estrelas';
+
+  @override
+  String get gameResumed => 'Partida retomada de onde você parou';
 }

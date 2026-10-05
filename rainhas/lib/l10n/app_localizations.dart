@@ -709,7 +709,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpProgress.
   ///
   /// In en, this message translates to:
-  /// **'Levels: beat a level to unlock the next one. Beat every level of a board to unlock the next board.\n\nStars: 3 without hints, 2 with one hint, 1 with more hints.\n\nHints: each new level you beat gives 1 hint. When you run out, you can watch a video to get more.'**
+  /// **'Levels: beat a level to unlock the next one. Beat every level of a board to unlock the next board.\n\nStars: 3 without hints, 2 with one hint, 1 with more hints. Showing attacked squares (the eye button) limits the level to 2 stars.\n\nHints: each new level you beat gives 1 hint. When you run out, you can watch a video to get more.'**
   String get helpProgress;
 
   /// No description provided for @helpDaily.
@@ -1029,6 +1029,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start with level 1'**
   String get startFirstLevel;
+
+  /// No description provided for @attacksUsedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacked squares were shown: 2 stars at most'**
+  String get attacksUsedLine;
+
+  /// No description provided for @attacksCostStar.
+  ///
+  /// In en, this message translates to:
+  /// **'With attacked squares shown, this level is worth 2 stars at most.'**
+  String get attacksCostStar;
+
+  /// No description provided for @attacksNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Attacked squares used · 2 stars at most'**
+  String get attacksNotice;
+
+  /// No description provided for @gameResumed.
+  ///
+  /// In en, this message translates to:
+  /// **'Game resumed where you left off'**
+  String get gameResumed;
 }
 
 class _AppLocalizationsDelegate

@@ -2,7 +2,10 @@
 
 ## Nome do app (até 30 caracteres)
 
-8 Queens: Xadrez Puzzle 3D
+Chess Puzzles: 8 Queens
+
+(O mesmo nome nos três idiomas: "Chess Puzzles" é o que as pessoas buscam
+na loja, e "8 Queens" é a marca. No celular, o ícone continua "8 Queens".)
 
 ## Descrição curta (até 80 caracteres)
 
@@ -36,9 +39,10 @@ truque mais óbvio não funciona!
 Um quebra-cabeça novo todo dia, igual para todos. Mantenha sua sequência e
 ganhe dicas de bônus.
 
-✦ TABULEIRO EM 3D
-Gire o tabuleiro com o dedo, aproxime com dois dedos e veja as peças caírem
-e pularem no lugar. Escolha entre temas como Madeira, Torneio, Mármore e
+✦ TABULEIRO 2D E 3D
+Jogue na vista plana (2D), fácil de ler, ou troque para o 3D: gire o
+tabuleiro com o dedo, aproxime com dois dedos e veja as peças caírem
+e pularem no lugar. A partida fica salva: saia e volte de onde parou. Escolha entre temas como Madeira, Torneio, Mármore e
 Neon.
 
 ✦ FEITO PARA APRENDER E SE DIVERTIR
@@ -66,7 +70,7 @@ jogo de tabuleiro, desafio mental
 
 ## App name (max 30)
 
-8 Queens: 3D Chess Puzzles
+Chess Puzzles: 8 Queens
 
 ## Short description (max 80)
 
@@ -100,9 +104,10 @@ watch out: the obvious trick won't work!
 A new puzzle every day, the same for everyone. Keep your streak alive and
 earn bonus hints.
 
-✦ BEAUTIFUL 3D BOARD
-Rotate the board with your finger, pinch to zoom, and watch the pieces drop
-and jump into place. Choose themes like Wood, Tournament, Marble and Neon.
+✦ 2D AND 3D BOARD
+Play on the clean flat 2D view or switch to 3D: rotate the board with your
+finger, pinch to zoom, and watch the pieces drop and jump into place. Your
+game is saved, so you can leave and pick up where you left off. Choose themes like Wood, Tournament, Marble and Neon.
 
 ✦ MADE TO LEARN AND HAVE FUN
 • 130+ levels with stars and progress
@@ -120,7 +125,7 @@ students, teachers and puzzle lovers.
 
 ## Nombre de la app (máx. 30)
 
-8 Queens: Ajedrez Puzzle 3D
+Chess Puzzles: 8 Queens
 
 ## Descripción breve (máx. 80)
 
@@ -154,9 +159,10 @@ cuidado: ¡el truco obvio no funciona!
 Un acertijo nuevo cada día, igual para todos. Mantén tu racha y gana pistas
 de bono.
 
-✦ TABLERO 3D
-Gira el tablero con el dedo, pellizca para acercar y mira cómo las piezas
-caen y saltan a su lugar. Elige temas como Madera, Torneo, Mármol y Neón.
+✦ TABLERO 2D Y 3D
+Juega en la vista plana (2D), fácil de leer, o cambia al 3D: gira el tablero
+con el dedo, pellizca para acercar y mira cómo las piezas caen y saltan a su
+lugar. La partida queda guardada: sal y vuelve donde la dejaste. Elige temas como Madera, Torneo, Mármol y Neón.
 
 ✦ PARA APRENDER Y DIVERTIRSE
 • Más de 130 niveles con estrellas y progreso

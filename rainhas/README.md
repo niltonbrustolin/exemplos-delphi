@@ -38,13 +38,21 @@ o problema das oito rainhas e desafios com o cavalo. Tabuleiro e peças em
   uma cor" não funcione).
 - **Trilha única de fases**: cada fase libera a próxima, e o tabuleiro
   seguinte só abre depois de vencer todas as fases do anterior.
+- **Nome na loja**: "Chess Puzzles: 8 Queens" (nos três idiomas); no ícone
+  do celular continua "8 Queens". Textos da loja em `docs/loja.md`.
 - **Dicas como recurso**: começa com 3; cada fase nova vencida dá +1; sem
   saldo, o jogador pode assistir a um vídeo para ganhar +2.
 - **Tabuleiro 3D**: rainha e cavalo modelados em 3D, câmera que gira com o
   dedo, zoom com dois dedos, peças que caem e pulam, comemoração na vitória.
-- **Vista 2D (plana)**: botão na barra do jogo que mostra o tabuleiro visto de
-  cima, com as casas nomeadas (a–h, 1–8). Mais preciso em telas pequenas; a
-  escolha fica salva.
+- **Vista 2D (plana) ou 3D**: o jogo abre na vista 2D, com o tabuleiro visto
+  de cima e as casas nomeadas (a–h, 1–8), mais precisa em telas pequenas. Um
+  botão na barra do jogo troca para o 3D; a escolha fica salva.
+- **Partida salva**: cada jogada fica guardada. Saindo do app, voltando ao
+  menu ou recarregando a página, a fase continua de onde parou (peças,
+  dicas usadas e tempo). Vencer ou recomeçar apaga a partida salva.
+- **Olho (casas atacadas)**: ajuda a aprender, mas numa fase usá-lo limita a
+  vitória a 2 estrelas. O jogo avisa ao ligar e mostra o aviso durante a
+  partida; desligar depois não devolve a terceira estrela.
 - **Acessibilidade**: cada casa do tabuleiro tem nome e conteúdo para o leitor
   de tela (TalkBack/VoiceOver), por exemplo "c3, rainha, em conflito" ou "d5,
   dá para pular aqui". No computador, Tab leva ao tabuleiro, as setas escolhem

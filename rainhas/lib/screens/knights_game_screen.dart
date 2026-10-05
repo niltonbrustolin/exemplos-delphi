@@ -37,6 +37,11 @@ class _KnightsGameScreenState extends State<KnightsGameScreen> with GameClock {
   int _hints = 0;
   bool _won = false;
 
+  /// O olho (casas atacadas) foi usado nesta partida: no máximo 2 estrelas.
+  bool _attacksShown = false;
+
+  String get _saveKey => widget.level.key;
+
   int get n => _level.n;
 
   Set<Pos> get _conflicts => {
@@ -45,10 +50,55 @@ class _KnightsGameScreenState extends State<KnightsGameScreen> with GameClock {
         if (knightAttacks(a, b)) a,
   };
 
+  bool get _solved => _placed.length == _level.target && _conflicts.isEmpty;
+
   @override
   void initState() {
     super.initState();
-    startClock();
+    var from = 0;
+    final saved = Progress.instance.savedGame(_saveKey);
+    if (saved != null &&
+        saved.fits(n) &&
+        !saved.cells.any(_level.blocked.contains)) {
+      _placed.addAll(saved.cells);
+      if (_solved) {
+        _placed.clear();
+      } else {
+        _hints = saved.hints;
+        _attacksShown = saved.attacksShown;
+        from = saved.seconds;
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) showSnack(context, context.l10n.gameResumed);
+        });
+      }
+    }
+    _attacksShown |= Progress.instance.showAttacks;
+    startClock(from: from);
+  }
+
+  @override
+  void dispose() {
+    _save();
+    super.dispose();
+  }
+
+  /// Guarda a partida para continuar depois (sair do app ou recarregar).
+  void _save() {
+    if (_won) return;
+    final progress = Progress.instance;
+    if (_placed.isEmpty && _hints == 0) {
+      progress.clearSavedGame(_saveKey);
+      return;
+    }
+    progress.saveGame(
+      _saveKey,
+      SavedGame(
+        cells: _placed.toList(),
+        hints: _hints,
+        seconds: seconds,
+        attacksShown: _attacksShown,
+      ),
+    );
   }
 
   void _toggle(Pos p) {
@@ -58,15 +108,22 @@ class _KnightsGameScreenState extends State<KnightsGameScreen> with GameClock {
       if (!_placed.remove(p)) _placed.add(p);
       _highlight = null;
     });
-    if (_placed.length == _level.target && _conflicts.isEmpty) _onWin();
+    if (_solved) {
+      _onWin();
+    } else {
+      _save();
+    }
   }
 
-  void _undo() => setState(() {
-    _placed
-      ..clear()
-      ..addAll(_history.removeLast());
-    _highlight = null;
-  });
+  void _undo() {
+    setState(() {
+      _placed
+        ..clear()
+        ..addAll(_history.removeLast());
+      _highlight = null;
+    });
+    _save();
+  }
 
   void _restart() {
     setState(() {
@@ -75,8 +132,20 @@ class _KnightsGameScreenState extends State<KnightsGameScreen> with GameClock {
       _highlight = null;
       _hints = 0;
       _won = false;
+      _attacksShown = Progress.instance.showAttacks;
     });
+    Progress.instance.clearSavedGame(_saveKey);
     startClock();
+  }
+
+  void _toggleAttacks() {
+    final on = !Progress.instance.showAttacks;
+    setState(() {
+      Progress.instance.showAttacks = on;
+      if (on) _attacksShown = true;
+    });
+    if (on) showSnack(context, context.l10n.attacksCostStar);
+    _save();
   }
 
   Future<void> _hint() async {
@@ -93,6 +162,7 @@ class _KnightsGameScreenState extends State<KnightsGameScreen> with GameClock {
       _hints++;
       _highlight = hint.pos;
     });
+    _save();
     showSnack(context, message());
   }
 
@@ -104,6 +174,7 @@ class _KnightsGameScreenState extends State<KnightsGameScreen> with GameClock {
       level: widget.level,
       hintsUsed: _hints,
       seconds: seconds,
+      attacksShown: _attacksShown,
       board: ShareBoard(
         n: n,
         blocked: _level.blocked,
@@ -138,15 +209,13 @@ class _KnightsGameScreenState extends State<KnightsGameScreen> with GameClock {
       onHelp: () => showModeHelp(context, GameMode.knights),
       onUndo: _history.isEmpty || _won ? null : _undo,
       onHint: _won ? null : _hint,
+      notice: _attacksShown && !_won ? context.l10n.attacksNotice : null,
       extraActions: [
         IconButton(
           tooltip: Progress.instance.showAttacks
               ? context.l10n.hideAttacks
               : context.l10n.showAttacks,
-          onPressed: () => setState(
-            () =>
-                Progress.instance.showAttacks = !Progress.instance.showAttacks,
-          ),
+          onPressed: _toggleAttacks,
           icon: Icon(
             Progress.instance.showAttacks
                 ? Icons.visibility
